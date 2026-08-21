@@ -61,12 +61,12 @@ const images = [
           About Us
         </div>
         <p className="text-white text-lg md:text-xl mb-6 max-w-2xl leading-relaxed">
-          Welcome to TransfiNITTe'25, NIT Trichy's premiere hackathon, hosted by the Technical Council and SCIENT. This
+          Welcome to TransfiNITTe'26, NIT Trichy's premiere hackathon, hosted by the Technical Council and SCIENT. This
           is where innovation meets action.
         </p>
         <p className="text-white text-lg md:text-l lg:text-xl max-w-2xl leading-relaxed">
-          Building on the success of TransfiNITTe'24, where 300+ participants pushed the limits in a 42-hour coding
-          marathon, we're taking it up a notch. With 500+ participants and 100+ teams expected, TransfiNITTe'25 is set
+          Building on the success of TransfiNITTe'25, where 300+ participants pushed their limits in a 42-hour coding
+          marathon, we're taking it up a notch. With 500+ participants and 100+ teams expected, TransfiNITTe'26 is set
           to redefine the hackathon experience.
         </p>
       </div>
