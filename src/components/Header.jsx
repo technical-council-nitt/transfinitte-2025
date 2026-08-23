@@ -1,6 +1,6 @@
 import React from "react";
 import DaysToGo from "./DaysToGo";
-import icon from "../assets/images/svg/tf-badge.svg";
+import icon from "../assets/images/svg/header.svg";
 import arrowWhite from "../assets/images/svg/arrowwhite.svg";
 
 const Header = () => {

@@ -15,6 +15,7 @@ import {
   bharatX,
   pathway,
   crewsphere,
+  jbl,
 } from "../assets";
 
 export const judges = [
@@ -115,6 +116,11 @@ export const sponsors = [
         id: "6",
         name: "Pathway",
         imgurl: pathway,
+      },
+      {
+        id: "7",
+        name: "JBL",
+        imgurl: jbl,
       },
     ],
   },

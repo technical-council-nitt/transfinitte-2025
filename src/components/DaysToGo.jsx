@@ -2,7 +2,7 @@ import React from "react";
 
 function getDaysLeft() {
   const today = new Date();
-  const target = new Date(2025, 9, 10);
+  const target = new Date(2026, 9, 21);
   const diffTime = target - today;
   const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
   return diffDays;

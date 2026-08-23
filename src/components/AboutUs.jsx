@@ -57,7 +57,7 @@ const images = [
   return (
     <section className="w-full min-h-[500px] bg-black flex flex-col md:flex-row items-center justify-center py-16 px-6 md:px-24">
       <div className="flex-1 text-left">
-        <div className="text-6xl md:text-6xl lg:7xl mb-8 text-left text-radial-gradient bg-clip-text text-transparent font-bold">
+        <div className="text-6xl md:text-6xl lg:7xl mb-8 text-left neon-pink font-bold">
           About Us
         </div>
         <p className="text-white text-lg md:text-xl mb-6 max-w-2xl leading-relaxed">
@@ -65,7 +65,7 @@ const images = [
           is where innovation meets action.
         </p>
         <p className="text-white text-lg md:text-l lg:text-xl max-w-2xl leading-relaxed">
-          Building on the success of TransfiNITTe'25, where 300+ participants pushed their limits in a 42-hour coding
+          Building on the success of TransfiNITTe'26, where 300+ participants pushed their limits in a 42-hour coding
           marathon, we're taking it up a notch. With 500+ participants and 100+ teams expected, TransfiNITTe'26 is set
           to redefine the hackathon experience.
         </p>
