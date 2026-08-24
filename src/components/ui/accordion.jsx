@@ -1,6 +1,6 @@
 import { useState } from "react"
 
-export const Accordion = () => {
+export const Accordion = ({ question, answer }) => {
   const [isExpanded, setIsExpanded] = useState(false)
 
   const handleToggle = () => {
@@ -9,61 +9,39 @@ export const Accordion = () => {
 
   return (
     <div className="w-full relative max-w-7xl mx-auto my-4">
-      {/* Top small bar */}
-      {/* <div className="w-[9.4%] min-w-[100px] max-w-[126px] h-[39px] bg-black rounded-[9px] border-[3px] border-[rgba(255,49,94,0.45)]" style={{ position: 'relative', zIndex: 2 }} /> */}
+      {/* Folder tab */}
+      <div className="w-[8.9%] min-w-[95px] max-w-[120px] h-[18px] bg-black ml-[3px] relative z-10" />
 
-      {/* Large top bar */}
-      <div style={{
-            background: "linear-gradient(90deg, #FF315E 0%, #E861FF 50%, #5e1fff 75%,#FF315E 100%)",
-            clipPath: "polygon(-3% -3%, 13% -3%, 13% 17%, 103% 17%, 103% 103%, -3% 103%)",
-            height: isExpanded ? "200px" : "62px",
-            padding: "3px"
-      }} 
-      className="w-full max-w-[1342px] bg-[rgba(255,49,94,0.45)] rounded-[9px] mt-[-26px] relative overflow-visible">
-         <div
+      {/* Folder shell behind question */}
+      <div className="relative w-full max-w-[1342px] -mt-[18px]">
+        <div
           style={{
-
-            clipPath: isExpanded 
-              ? "polygon(0 0, 12.1% 0, 12.1% 18%, 99.3% 18%, 99.3% 100%, 0 100%)"
-              : "polygon(0 0, 12.3% 0, 12.3% 19%, 99.3% 19%, 99.3% 100%, 0 100%)",
-            background: "black",
-            position: "absolute",
-
+            background:
+              "linear-gradient(90deg, #7d6087 0%, #a882c9 50%, #887fa6 75%, #7d6087 100%)",
+            clipPath:
+              "polygon(-3% -3%, 13% -3%, 13% 17%, 103% 17%, 103% 103%, -3% 103%)",
+            minHeight: "62px",
+            padding: "3px",
           }}
-          className="w-full h-full rounded-[6px]"
-          
+          className="w-full rounded-[9px] relative overflow-visible"
         >
-          <div style={{margin: "20px"}}>{isExpanded && (
-          <div className="w-full flex flex-col gap-2 z-10">
-            <div
-              className="bg-white rounded-[10px] px-3 py-6 shadow-lg text-black text-l mt-[46px] md:text-3xl font-neue-roman font-normal"
-              style={{ transform: "rotate(-2deg)" }}
-            >
-              TransfiNITTe is a{" "}
-              <span className="font-bold">42-hour</span> weekend event where
-              students collaborate on innovative{" "}
-              <span className="font-bold">software</span> and{" "}
-              <span className="font-bold">hardware</span> projects.
-            </div>
-          </div>
-        )}
+          <div
+            style={{
+              clipPath:
+                "polygon(0 0, 12.3% 0, 12.3% 19%, 99.3% 19%, 99.3% 100%, 0 100%)",
+              background: "black",
+              position: "absolute",
+              inset: 0,
+            }}
+            className="w-full h-full rounded-[6px]"
+          />
+        </div>
       </div>
-          </div>
-        
-        {/* Overlay black patch to cover under small bar */}
-        {/* <div className="absolute left-0 top-0 h-full bg-black rounded-tl-[9px]" style={{ width: '9.4%', minWidth: 100, maxWidth: 126, zIndex: 3 }} /> */}
-        
-      </div>
-      {/* Accordion content expands ABOVE */}
-        
 
-      {/* Main content container */}
-      <div className="relative w-full max-w-[1342px] bg-black rounded-[10px] px-[15px] py-[19px] 
-       flex flex-col gap-4"
-       style={{
-        marginTop:"-30px" 
-       }} >
-        {/* Gradient border overlay */}
+      {/* Question row — always visible */}
+      <div
+        className="relative w-full max-w-[1342px] bg-black rounded-[10px] px-[15px] py-[19px] flex flex-col gap-4 -mt-[30px] z-10"
+      >
         <div
           style={{
             position: "absolute",
@@ -71,7 +49,7 @@ export const Accordion = () => {
             borderRadius: "10px",
             border: "3px solid transparent",
             background:
-              "linear-gradient(90deg, #FF315E 0%, #E861FF 50%, #5e1fff 75%,#FF315E 100%)",
+              "linear-gradient(90deg, #7592ff 0%, #ff4d80 50%, #fc5be2 75%, #7592ff 100%)",
             WebkitMask:
               "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
             WebkitMaskComposite: "xor",
@@ -81,30 +59,30 @@ export const Accordion = () => {
           }}
         />
 
-        
-
-        {/* Question row always pinned at bottom */}
-        <div className="flex flex-row w-full items-center justify-between z-10 mt-auto">
+        <div className="flex flex-row w-full items-center justify-between z-10">
           <div
-            className="text-white font-['Neue_Haas_Grotesk_Display_Pro'] italic font-medium break-words"
-            style={{ fontSize: "clamp(20px, 4vw, 35px)" }}
+            className="faq-question-card text-white font-neue-roman font-medium break-words"
+            style={{ fontSize: "clamp(16px, 3vw, 24px)" }}
           >
-            What is TransfiNITTe?
+            {question}
           </div>
           <button
             onClick={handleToggle}
-            className="w-[40px] h-[40px] flex items-center justify-center bg-[#1a1a1a] rounded-full border border-[#E861FF]"
+            className="w-[40px] h-[40px] shrink-0 flex items-center justify-center bg-[#1a1a1a] rounded-full border border-[#a882c9]"
           >
-            <span className="text-3xl text-white">
-              {isExpanded ? "-" : "+"}
-            </span>
+            <span className="text-3xl text-white">{isExpanded ? "-" : "+"}</span>
           </button>
         </div>
       </div>
 
-      {/* Small black patch */}
-
-      <div className="w-[8.9%] min-w-[95px] max-w-[120px] h-[18px] bg-black mt-[-40px] ml-[3px]" />
+      {/* Answer file — slides out below the question */}
+      {isExpanded && (
+        <div className="relative z-20 w-full max-w-[1342px] px-2 md:px-4 mt-3">
+          <div className="faq-answer-card bg-white rounded-[10px] px-3 py-4 shadow-lg text-black text-sm md:text-base font-normal leading-relaxed">
+            {answer}
+          </div>
+        </div>
+      )}
     </div>
   )
 }

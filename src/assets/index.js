@@ -40,6 +40,7 @@ import groups from './images/svg/groups.svg';
 import icon from './images/svg/icon.svg';
 import instagram from './images/svg/instagram.svg';
 import instagramwh from './images/svg/instagramwh.svg';
+import jbl from './images/svg/jbl.svg';
 import linkedin from './images/svg/linkedin.svg';
 import linkedinwh from './images/svg/linkedinwh.svg';
 import netcon from './images/svg/netcon.svg';
@@ -64,5 +65,5 @@ export {
 	// Hero section
 	 herobg, herobgsvg, herobg1, heroOne, heroTwo, herox, mobilehero, mobileone,
 	// SVGs
-	numbersvg, abhibus, adminblock, arrowblack, arrowwhite, bharatX, boeing, bubble, crewsphere, gfg, groups, icon, instagram, instagramwh, linkedin, linkedinwh, netcon, pathway, prizes, ps, tezos, tfbadge, tffooter, tffootersm, tfgridsm, tfhero, tfherosm, shuffle
+	numbersvg, abhibus, adminblock, arrowblack, arrowwhite, bharatX, boeing, bubble, crewsphere, gfg, groups, icon, instagram, instagramwh, jbl, linkedin, linkedinwh, netcon, pathway, prizes, ps, tezos, tfbadge, tffooter, tffootersm, tfgridsm, tfhero, tfherosm, shuffle
 };

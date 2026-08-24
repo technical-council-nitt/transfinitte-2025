@@ -1,8 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import DaysToGo from "./DaysToGo";
-import icon from "../assets/images/svg/tf-badge.svg";
+import icon from "../assets/images/svg/header.svg";
 import arrowWhite from "../assets/images/svg/arrowwhite.svg";
-import headerSvg from "../assets/images/svg/header.svg";
 
 export default function StickyNavbar() {
   const stickyRef = useRef(null);
@@ -18,7 +17,7 @@ export default function StickyNavbar() {
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
-      if (currentScrollY >= originalTop-80) {
+      if (currentScrollY >= originalTop - 80) {
         setExpanded(true);
       } else {
         setExpanded(false);
@@ -33,44 +32,36 @@ export default function StickyNavbar() {
   }, [originalTop]);
 
   return (
-    <div className="h-auto w-full bg-black pt-[200px]">
+    <div className="h-auto w-full bg-black pt-8">
       <div
         ref={stickyRef}
         className={`sticky-bar ${expanded ? "expanded" : ""}`}
       >
         <div className={`flex items-center gap-6 justify-center sticky-bar-0 ${expanded ? "expanded-level-0" : ""} mx-auto`}>
-            <span className={`relative inline-block overflow-hidden rounded-xl p-[1px] sticky-bar ${expanded ? "expanded" : ""} mx-auto`}>
-              <span className={`absolute inset-[-1000%] bg-[conic-gradient(from_90deg_at_50%_50%,#FF315E_0%,#E861FF_50%,#5e1fff_75%,#FF315E_90%)] sticky-bar-level-1 ${expanded ? "expanded-level-1" : ""}`} />
-              <div className={`inline-flex h-full w-full cursor-pointer items-center justify-center rounded-xl bg-gray-950 px-6 py-2 text-xs font-medium text-gray-50 backdrop-blur-3xl gap-x-6 sticky-bar-level-2 ${expanded ? "expanded-level-2" : ""}`}>
-                <div className={`text-offwhite text-center font-spacemono text-sm font-bold uppercase tracking-wide sticky-bar-level-3 ${expanded ? "expanded-level-3" : ""}`}>
-                  <DaysToGo />
-                </div>
-                
-                {/* Middle image: show headerSvg only when expanded and md+, otherwise icon */}
-                {expanded ? (
-                  <span className="hidden md:inline">
-                    <img src={headerSvg} alt="header" style={{ height: 24 }} />
-                  </span>
-                ) : null}
-                {!expanded && (
-                  <span className="inline">
-                    <img src={icon} alt="icon" style={{ height: 24 }} />
-                  </span>
-                )}
-                <button className="relative inline-flex h-12 overflow-hidden rounded-xl p-[1px] focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2 focus:ring-offset-gray-50">
-                  <span className="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#FF315E_0%,#E861FF_50%,#5e1fff_75%,#FF315E_90%)]" />
-                  <span className="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-xl bg-gray-950 px-8 py-1 text-sm font-medium text-gray-50 backdrop-blur-3xl">
-                    Register
-                    <img
-                      src={arrowWhite}
-                      alt="arrow"
-                      style={{ height: 16, marginLeft: 6 }}
-                    />
-                  </span>
-                </button>
+          <span className={`relative inline-block overflow-hidden rounded-xl p-[1px] sticky-bar ${expanded ? "expanded" : ""} mx-auto`}>
+            <span className={`absolute inset-[-1000%] bg-[conic-gradient(from_90deg_at_50%_50%,#ff4d80_0%,#f08cff_50%,#7592ff_75%,#ff4d80_90%)] sticky-bar-level-1 ${expanded ? "expanded-level-1" : ""}`} />
+            <div className={`inline-flex h-full w-full cursor-pointer items-center justify-center rounded-xl bg-gray-950 px-6 py-2 text-xs font-medium text-gray-50 backdrop-blur-3xl gap-x-6 sticky-bar-level-2 ${expanded ? "expanded-level-2" : ""}`}>
+              <div className={`text-offwhite text-center font-spacemono text-sm font-bold uppercase tracking-wide sticky-bar-level-3 ${expanded ? "expanded-level-3" : ""}`}>
+                <DaysToGo />
               </div>
-            </span>
-          </div>
+
+              <span className="inline">
+                <img src={icon} alt="icon" style={{ height: 24 }} />
+              </span>
+              <button className="relative inline-flex h-12 overflow-hidden rounded-xl p-[1px] focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2 focus:ring-offset-gray-50">
+                <span className="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#ff4d80_0%,#f08cff_50%,#7592ff_75%,#ff4d80_90%)]" />
+                <span className="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-xl bg-gray-950 px-8 py-1 text-sm font-medium text-gray-50 backdrop-blur-3xl">
+                  Register
+                  <img
+                    src={arrowWhite}
+                    alt="arrow"
+                    style={{ height: 16, marginLeft: 6 }}
+                  />
+                </span>
+              </button>
+            </div>
+          </span>
+        </div>
       </div>
 
       <style>{`
